@@ -24,7 +24,8 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     try {
-      const res = await fetch(req);
+      // 画面一式は端末の一時保存(最長10分)を使わず、毎回サーバーに確認する
+      const res = await fetch(req, isShell ? { cache: 'no-cache' } : undefined);
       if (res && (res.ok || res.type === 'opaque')) {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});

@@ -195,6 +195,22 @@
   .habit-item.compact .habit-check{width:40px;height:40px;border-radius:10px;}
   .habit-item.compact .hmeta{display:none;}
   .habit-item.compact .hname{font-size:14.5px;}
+  .updatebar{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--primary);color:#fff;font-weight:700;font-size:13.5px;padding:8px 14px;}
+  .updatebar[hidden]{display:none;}
+  .updatebar button{background:#fff;color:var(--primary-dark);border:none;border-radius:99px;font-weight:700;min-height:36px;padding:0 18px;}
+  .wr-banner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:14px;padding:12px 14px;margin-bottom:16px;color:#7c3a03;}
+  .wr-banner .wr-ic{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .wr-banner .wr-main{flex:1;min-width:0;} .wr-banner b{display:block;font-size:15px;} .wr-banner small{display:block;font-size:12px;line-height:1.45;}
+  .wr-step{font-size:12px;font-weight:700;color:var(--primary);}
+  .wr-goal{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;}
+  .wr-text{font-weight:700;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere;}
+  .wr-meta{font-size:12px;color:var(--sub);margin:2px 0 8px;}
+  .wr-goal .gstatus{margin-bottom:0;}
+  .wr-left{background:var(--primary-soft);border-radius:12px;padding:10px 12px;margin-bottom:12px;}
+  .wr-left-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:13.5px;}
+  .wr-add{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;min-height:44px;font-size:14px;line-height:1.45;overflow-wrap:anywhere;}
+  .wr-add:last-child{margin-bottom:0;} .wr-add .ic{flex-shrink:0;color:var(--primary);}
+  .wr-month{margin-top:14px;font-size:13px;color:var(--sub);}
   .home-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-bottom:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--primary-dark);font-weight:700;font-size:14px;}
   .home-more[aria-expanded="true"] .ic{transform:rotate(180deg);}
   .habit-item.paused .hname{color:var(--sub);}
@@ -598,7 +614,7 @@
       <div class="sep" role="presentation"></div>
       <button type="button" data-screen="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>設定・データ</button>
     </nav>
-    <div class="side-foot">試用版 0.9.3<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
+    <div class="side-foot">試用版 0.10<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
   </aside>
 
   <main>
@@ -617,6 +633,7 @@
         <button type="button" class="icon-btn only-mobile coach-btn" id="coachBtn" data-goto="coach" aria-label="AIコーチ"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>コーチ</span></button>
         <button type="button" class="icon-btn only-mobile" id="settingsBtn" aria-label="設定・データ"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
       </div>
+      <div class="updatebar" id="updateBar" hidden><span>新しい版があります</span><button type="button" id="updateBtn">更新する</button></div>
       <div class="datebanner" id="dateBanner" hidden>
         <svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>
         <span><span id="bannerMain"></span> <span class="sub">ここへの入力は、この日の記録として保存されます。</span></span>
@@ -640,6 +657,8 @@
           </div>
           <button type="button" class="hero-mission" id="heroMission" hidden><small>自分の未来</small><span id="heroMissionText"></span></button>
         </div>
+
+        <button type="button" class="wr-banner" id="wrBanner" hidden><span class="wr-ic"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><span class="wr-main"><b id="wrBannerTitle"></b><small id="wrBannerSub"></small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
 
         <div class="card dream-card" id="dreamCard" hidden>
           <button type="button" class="dc-img" id="dreamImg" aria-label="この夢を開く"></button>
@@ -893,6 +912,7 @@
             <span class="count" id="goalSummary" style="margin-left:auto;font-size:13px;font-weight:700;color:var(--sub);"></span>
           </div>
           <div class="month-ref" id="goalMonthRef" hidden></div>
+          <button type="button" class="btn block" id="wrOpen" hidden style="margin-bottom:14px;">週の振り返りを始める</button>
           <button type="button" class="btn sub sm" id="goalCarry" hidden style="margin-bottom:14px;"></button>
           <div id="goalFields"></div>
           <div class="field" style="margin-top:4px;">
@@ -992,7 +1012,7 @@
             <input type="month" id="birthYm" placeholder="1985-04" style="max-width:220px;">
           </div>
           <div class="btn-row" style="margin-top:0;"><button type="button" class="btn ghost sm" id="guideAgain">はじめのガイドをもう一度表示</button></div>
-          <p class="hint-line">ToDream 試用版 0.9.3</p>
+          <p class="hint-line">ToDream 試用版 0.10</p>
         </div>
 
         <div class="card danger-zone">
@@ -1021,7 +1041,7 @@
 
 <script>
 /* =========================================================
-   ToDream — 試用版 0.9.3 (single file / local storage)
+   ToDream — 試用版 0.10 (single file / local storage)
    ・データ保存キーは v1 から変更なし(既存の記録をそのまま読み込みます)
    ・移行は「項目を足すだけ」の非破壊方式
    ========================================================= */
@@ -1494,11 +1514,23 @@ function renderHome(){
   $('homeHabitCount').textContent=todays.length?`${todays.filter(h=>habitDone(h.id,selectedDate)).length} / ${todays.length}`:'';
 
   $('homeGoalPanel').innerHTML=goalPanelHTML('view');
-  const nd=goalNudge(),nb=$('homeNudge');
+  const wr=weekReviewState(),showWr=selectedDate===todayStr()&&weekReviewDay()&&wr.pending;
+  $('wrBanner').hidden=!showWr;
+  if(showWr){
+    const thisWk=wr.target===mondayOf(todayStr()),has=wr.unrated>0;
+    $('wrBannerTitle').textContent=has?'週の振り返り(約5分)':`${thisWk?'今週':'来週'}の目標を決める(約3分)`;
+    $('wrBannerSub').textContent=has?`${thisWk?'先週':'今週'}の${wr.unrated}件を評価して、${thisWk?'今週':'来週'}の目標を決めます`:'5つまで。前の週の残りも引き継げます';
+  }
+  let nd=goalNudge();const nb=$('homeNudge');
+  if(showWr&&nd&&nd.type==='weekly'&&!nd.id.startsWith('stale:'))nd=null;   // 同じ案内を2つ出さない
   nb.hidden=!nd;
   if(nd){
     $('nudgeText').textContent=nd.text;$('nudgeBtn').textContent=nd.btn;
-    $('nudgeBtn').onclick=()=>openGoals(nd.type,nd.key);
+    $('nudgeBtn').onclick=()=>{
+      if(nd.type==='weekly'&&nd.id.startsWith('set:'))openWeeklyReview(nd.key);
+      else if(nd.type==='weekly'&&nd.id.startsWith('review:'))openWeeklyReview(addDays(nd.key,7));
+      else openGoals(nd.type,nd.key);
+    };
     $('nudgeClose').onclick=()=>{db.settings.nudge_dismissed[nd.id]=true;touchSettings();saveNow(true);renderHome();};
   }
 
@@ -1784,6 +1816,7 @@ function renderGoals(){
   $('goalRel').textContent=info.rel;$('goalRel').hidden=!info.rel;
   $('goalNow').textContent=info.nowLabel;$('goalNow').hidden=key===info.cur;
   $('goalNext').disabled=key>=info.max;
+  $('wrOpen').hidden=!(goalTab==='weekly'&&key===mondayOf(todayStr()));
   $('goalReviewLb').textContent=goalTab==='weekly'?'この週全体のふりかえり':'この月全体のふりかえり';
   const g=normalizeGoal(goalBucket(goalTab)[key]);
   // 週の目標を決めるときは、その月の目標を参考に表示(月→週のつながりを意識できるように)
@@ -3059,6 +3092,106 @@ function confirmDialog(o){
   });
 }
 
+/* =========================================================
+   週の振り返り(1本道): 先週を評価 → 残りを引き継いで次の週を決める
+   金〜日は「今週を振り返り → 来週を決める」、月〜木は「先週 → 今週」
+   ========================================================= */
+function weekOf(k){return normalizeGoal(db.goals.weekly[k]);}
+function editWeek(k,fn){   // 変更した時だけ記録を作る
+  const g=weekOf(k);fn(g);g.period_key=k;g.updated_at=new Date().toISOString();db.goals.weekly[k]=g;
+}
+function weekReviewState(){
+  const target=planWeekKey(),review=addDays(target,-7);
+  const written=weekOf(review).items.filter(it=>hasText(it.text));
+  const unrated=db.settings.nudge_dismissed['review:weekly:'+review]?0:written.filter(it=>!it.status).length;   // 「完了」を押した週は催促しない
+  const planned=weekOf(target).items.filter(it=>hasText(it.text)).length;
+  return{target,review,unrated,planned,pending:unrated>0||!planned};
+}
+function weekReviewDay(){const t=todayStr(),dow=daysBetween(mondayOf(t),t);return dow>=4||dow<=1;}   // 金〜火
+function openWeeklyReview(target){
+  flushSave();
+  target=target||planWeekKey();
+  const review=addDays(target,-7),thisWk=target===mondayOf(todayStr());
+  const rvName=thisWk?'先週':'今週',tgName=thisWk?'今週':'来週';
+  const range=k=>{const a=parseDate(k),b=parseDate(addDays(k,6));return `${a.getMonth()+1}/${a.getDate()}〜${b.getMonth()+1}/${b.getDate()}`;};
+  const hasReview=weekOf(review).items.some(it=>hasText(it.text));
+  let step=hasReview?1:2;
+  openModal(`<button type="button" class="icon-btn close" aria-label="閉じる" onclick="closeModal()">${ic('x')}</button><div id="wrBody"></div>`,'週の振り返り',null);
+  const written=k=>weekOf(k).items.map((it,i)=>({it,i})).filter(x=>hasText(x.it.text));
+  const leftovers=()=>{   // 振り返る週の「達成していない目標」のうち、次の週にまだ無いもの
+    const have=weekOf(target).items.map(it=>it.text.trim());
+    return written(review).filter(x=>x.it.status!=='done'&&!have.includes(x.it.text.trim()));
+  };
+  const carry=list=>{
+    let added=0;
+    editWeek(target,g=>{list.forEach(x=>{const i=g.items.findIndex(it=>!hasText(it.text));if(i<0)return;g.items[i]={text:x.it.text,review:'',status:'',parent:x.it.parent||''};added++;});});
+    scheduleSave();
+    if(added<list.length)toast('5つ埋まったので、入らない分があります');
+  };
+  const head=(n,title,sub)=>`<div class="wr-step">${hasReview?`${n} / 2`:''}</div><h3>${title}</h3><p class="msub">${sub}</p>`;
+  const draw=()=>{
+    if(step===1){
+      const list=written(review);
+      $('wrBody').innerHTML=head(1,`${rvName}の目標を振り返る`,`${range(review)}・それぞれ1タップで。あとで直せます。`)+
+        list.map(x=>`<div class="wr-goal"><div class="wr-text">${esc(x.it.text)}</div><div class="wr-meta">${progressMeta(goalProgress('weekly',review,x.i))}</div>
+          <div class="gstatus" role="group" aria-label="達成度">${GSTATUS.map(st=>`<button type="button" class="gs gs-${st.k}" data-wrst="${st.k}" data-i="${x.i}" aria-pressed="${x.it.status===st.k}"><span class="gsym" aria-hidden="true">${st.sym}</span>${st.l}</button>`).join('')}</div></div>`).join('')+
+        `<div class="field" style="margin-top:14px;"><label class="lb" for="wrNote">ひとこと <span class="hint">任意・うまくいった条件や次の工夫</span></label><textarea class="grow" id="wrNote" maxlength="1000" style="min-height:56px;">${esc(weekOf(review).review)}</textarea></div>
+        <button type="button" class="btn block" data-wr="next">次へ:${tgName}の目標を決める</button>`;
+    }else{
+      const g=weekOf(target),left=leftovers(),mk=monthKey(addDays(target,3));
+      const month=goalItemsOf('monthly',mk).filter(it=>hasText(it.text));
+      $('wrBody').innerHTML=head(2,`${tgName}の目標を決める`,`${range(target)}・5つまで。3つでも十分です。`)+
+        (left.length?`<div class="wr-left"><div class="wr-left-head"><b>${rvName}の残り ${left.length}件</b><button type="button" class="link" data-wr="all">すべて入れる</button></div>${left.map(x=>`<button type="button" class="wr-add" data-wradd="${x.i}">${ic('plus','sm')}<span>${esc(x.it.text)}</span></button>`).join('')}</div>`:'')+
+        g.items.map((it,i)=>`<div class="good-row"><span class="good-no" aria-hidden="true">${i+1}</span><textarea rows="1" class="grow line" data-wrgoal="${i}" maxlength="60" placeholder="目標 ${i+1}" aria-label="${tgName}の目標${i+1}" enterkeyhint="done">${esc(it.text)}</textarea></div>`).join('')+
+        (month.length?`<div class="wr-month"><b>${parseInt(mk.slice(5))}月の目標(参考)</b><ul class="mini-list">${month.map(it=>`<li>${esc(it.text)}</li>`).join('')}</ul></div>`:'')+
+        `<div class="btn-row end">${hasReview?`<button type="button" class="btn ghost" data-wr="back" style="margin-right:auto;">戻る</button>`:''}<button type="button" class="btn" data-wr="done">${ic('check','sm')}完了</button></div>`;
+    }
+    growAll();
+  };
+  const toTop=()=>{$('modalBox').scrollTop=0;};
+  $('wrBody').addEventListener('click',e=>{
+    const st=e.target.closest('[data-wrst]');
+    if(st){
+      const i=Number(st.dataset.i);
+      editWeek(review,g=>{g.items[i].status=g.items[i].status===st.dataset.wrst?'':st.dataset.wrst;});saveNow(true);
+      st.parentNode.querySelectorAll('[data-wrst]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.wrst===weekOf(review).items[i].status)));
+      return;
+    }
+    const add=e.target.closest('[data-wradd]');
+    if(add){carry(leftovers().filter(x=>x.i===Number(add.dataset.wradd)));draw();return;}
+    const b=e.target.closest('[data-wr]');if(!b)return;
+    const k=b.dataset.wr;
+    if(k==='all'){carry(leftovers());draw();}
+    else if(k==='next'){step=2;draw();toTop();}
+    else if(k==='back'){step=1;draw();toTop();}
+    else if(k==='done'){
+      db.settings.nudge_dismissed['review:weekly:'+review]=true;touchSettings();saveNow(true);
+      closeModal();toast(`おつかれさまでした。${tgName}の目標が決まりました`);
+    }
+  });
+  $('wrBody').addEventListener('input',e=>{
+    const t=e.target;
+    if(t.id==='wrNote'){editWeek(review,g=>{g.review=t.value;});scheduleSave();return;}
+    if(t.dataset.wrgoal===undefined)return;
+    editWeek(target,g=>{const it=g.items[Number(t.dataset.wrgoal)];it.text=t.value;if(!hasText(t.value))it.status='';});scheduleSave();
+  });
+  draw();
+  modalOnClose=()=>{flushSave();render();};
+}
+
+/* ---------- 新しい版のお知らせ(ホーム画面のアプリは開き直すまで古いままになるため) ---------- */
+const APP_VERSION='0.10';
+let updateCheckedAt=0;
+async function checkUpdate(){
+  if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
+  if(Date.now()-updateCheckedAt<60000)return;updateCheckedAt=Date.now();
+  try{
+    const res=await fetch('./?check='+Date.now(),{cache:'no-store'});if(!res.ok)return;
+    const m=(await res.text()).match(/const APP_VERSION='([0-9.]+)'/);
+    if(m&&m[1]!==APP_VERSION)$('updateBar').hidden=false;
+  }catch(e){/* 通信できないときは何もしない */}
+}
+
 /* ---- 長い文が切れないように、入力欄の高さを中身に合わせる ---- */
 function growField(el){
   if(!el.offsetParent)return;                       // 隠れている欄は、表示された時に合わせる
@@ -3200,6 +3333,10 @@ function init(){
   });
   $('onboardDismiss').onclick=()=>{db.settings.onboarding_dismissed=true;touchSettings();saveNow(true);renderOnboard();toast('ガイドは「設定」からもう一度表示できます');};
 
+  $('wrBanner').onclick=()=>openWeeklyReview();
+  $('wrOpen').onclick=()=>openWeeklyReview();
+  $('updateBtn').onclick=()=>{flushSave();location.reload();};
+  checkUpdate();
   const showHomeExtra=open=>{$('homeExtra').hidden=!open;$('homeMoreBtn').setAttribute('aria-expanded',String(open));};
   $('homeMoreBtn').onclick=()=>showHomeExtra($('homeExtra').hidden);
   showHomeExtra(window.innerWidth>820);   // PCは広いので最初から開く
@@ -3321,7 +3458,7 @@ function init(){
   window.addEventListener('pagehide',flushSave);
   document.addEventListener('visibilitychange',()=>{
     if(document.visibilityState==='hidden'){flushSave();if(cloud.user)syncNow(false);}   // 離れる前にクラウドへ
-    else{checkDayRollover(true);syncSoon(500);}                                            // 戻ったら他の端末の変更を取り込む
+    else{checkDayRollover(true);syncSoon(500);checkUpdate();}                                            // 戻ったら他の端末の変更を取り込む
   });
   window.addEventListener('online',()=>{if(cloud.client)syncSoon(500);else cloudInit();});
   setInterval(()=>{if(document.visibilityState==='visible'&&cloud.user&&!dirty)syncNow(false);},120000);
