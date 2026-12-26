@@ -298,14 +298,14 @@
   .life-head .count{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--sub);}
   .life-back{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
   .life-back b{font-size:15.5px;}
-  .mandala{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:500px;margin:0 auto;}
-  .mtile{aspect-ratio:1/1;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 9px;display:flex;flex-direction:column;gap:3px;text-align:left;overflow:hidden;min-width:0;transition:border-color .15s,box-shadow .15s;}
+  .mandala{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:500px;margin:0 auto;container-type:inline-size;}
+  .mtile{min-height:100px;min-height:calc((100cqw - 16px)/3);border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 9px;display:flex;flex-direction:column;gap:3px;text-align:left;overflow:hidden;min-width:0;transition:border-color .15s,box-shadow .15s;}
   .mtile:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(37,99,235,.1);}
   .mtile.center{background:var(--navy);border-color:var(--navy);color:#fff;justify-content:center;text-align:center;align-items:center;}
-  .mt-name{font-weight:700;font-size:13px;line-height:1.35;color:var(--primary-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex-shrink:0;}
+  .mt-name{font-weight:700;font-size:13px;line-height:1.35;color:var(--primary-ink);flex-shrink:0;overflow-wrap:anywhere;}
   .mtile.center .mt-name{color:#a8c0ff;font-size:11.5px;}
-  .mt-theme,.mt-text{font-size:12.5px;line-height:1.4;color:var(--text);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1;min-height:0;word-break:break-word;}
-  .mtile.center .mt-theme{color:#fff;font-weight:700;flex:none;-webkit-line-clamp:5;}
+  .mt-theme,.mt-text{display:block;font-size:12.5px;line-height:1.4;color:var(--text);flex:1 0 auto;overflow-wrap:anywhere;line-break:strict;}
+  .mtile.center .mt-theme{color:#fff;font-weight:700;flex:none;}
   .mt-empty{color:var(--faint);}
   .mt-dots{display:flex;gap:3px;flex-shrink:0;}
   .mt-dots i{width:7px;height:7px;border-radius:50%;background:#e1e6ef;}
@@ -387,7 +387,7 @@
   .mtile.img-on{background-size:cover;background-position:center;position:relative;}
   .mtile.img-on::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.08) 0%,rgba(15,23,42,.8) 100%);}
   .mtile.img-on>*{position:relative;}
-  .mtile.img-on .mt-text,.mtile.img-on .mt-theme{color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.65);flex:none;margin-top:auto;-webkit-line-clamp:3;}
+  .mtile.img-on .mt-text,.mtile.img-on .mt-theme{color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.65);flex:none;margin-top:auto;}
   .mtile.img-on .mt-name{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65);}
   .mtile.img-on .mt-foot,.mtile.img-on .mt-foot.over,.mtile.img-on .mt-steps{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65);}
   .mtile.center.img-on .mt-theme{margin-top:0;}
@@ -504,13 +504,14 @@
     .modal{padding:20px 18px;}
     .gs{flex:1;justify-content:center;padding:0 6px;min-height:44px;}
     .seg.four button{font-size:14px;}
-    .mandala{gap:6px;}
-    .mtile{padding:6px 7px;gap:2px;border-radius:10px;}
+    .mandala{gap:4px;width:auto;max-width:520px;margin:0 -10px;}   /* スマホは余白へ少し広げてマスを大きく */
+    .mtile{min-height:calc((100cqw - 8px)/3);padding:6px 5px;gap:2px;border-radius:10px;}
+    .mtile.dream{border-left-width:3px;}
+    #gmGrid{margin:0 -8px 14px!important;}
     .mt-name{font-size:12px;line-height:1.3;}
     .mt-theme,.mt-text{font-size:11.5px;line-height:1.35;}
     .mtile.center .mt-name{font-size:10.5px;}
-    .mtile.center .mt-theme{font-size:11.5px;-webkit-line-clamp:4;}
-    .mtile.dream .mt-text{-webkit-line-clamp:4;flex:none;}
+    .mtile.center .mt-theme{font-size:11.5px;}
     .mt-foot{font-size:10.5px;}
     .life-head .count{margin-left:0;width:100%;}
     #s-write .screen-sub{display:none;}
@@ -579,7 +580,7 @@
       <div class="sep" role="presentation"></div>
       <button type="button" data-screen="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>設定・データ</button>
     </nav>
-    <div class="side-foot">試用版 0.8<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
+    <div class="side-foot">試用版 0.9<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
   </aside>
 
   <main>
@@ -969,7 +970,7 @@
             <input type="month" id="birthYm" placeholder="1985-04" style="max-width:220px;">
           </div>
           <div class="btn-row" style="margin-top:0;"><button type="button" class="btn ghost sm" id="guideAgain">はじめのガイドをもう一度表示</button></div>
-          <p class="hint-line">ToDream 試用版 0.8</p>
+          <p class="hint-line">ToDream 試用版 0.9</p>
         </div>
 
         <div class="card danger-zone">
@@ -998,7 +999,7 @@
 
 <script>
 /* =========================================================
-   ToDream — 試用版 0.8 (single file / local storage)
+   ToDream — 試用版 0.9 (single file / local storage)
    ・データ保存キーは v1 から変更なし(既存の記録をそのまま読み込みます)
    ・移行は「項目を足すだけ」の非破壊方式
    ========================================================= */
