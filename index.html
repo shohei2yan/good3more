@@ -8,11 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Good 3 More">
+<meta name="apple-mobile-web-app-title" content="ToDream">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Good 3 More</title>
+<title>ToDream</title>
 <style>
   :root{
     --navy:#0f2350; --primary:#2563eb; --primary-dark:#1d4ed8; --primary-ink:#1e3a8a; --primary-soft:#eaf1ff;
@@ -566,7 +566,7 @@
   <!-- ===== Sidebar (desktop) ===== -->
   <aside>
     <div class="brand">
-      <div class="logo">Good 3 More</div>
+      <div class="logo">ToDream</div>
       <p>目標 × 習慣 × 振り返り</p>
     </div>
     <nav class="side" id="sideNav" aria-label="メインナビゲーション">
@@ -579,13 +579,13 @@
       <div class="sep" role="presentation"></div>
       <button type="button" data-screen="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>設定・データ</button>
     </nav>
-    <div class="side-foot">試用版 0.7<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
+    <div class="side-foot">試用版 0.8<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
   </aside>
 
   <main>
     <header class="topbar">
       <div class="tb-main">
-        <span class="mobile-brand">Good 3 More</span>
+        <span class="mobile-brand">ToDream</span>
         <div class="datenav" role="group" aria-label="日付の切り替え">
           <button type="button" class="icon-btn tint" id="prevDay" aria-label="前の日へ"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
           <button type="button" class="date-label" id="dateLabel" aria-label="日付を選ぶ"></button>
@@ -969,7 +969,7 @@
             <input type="month" id="birthYm" placeholder="1985-04" style="max-width:220px;">
           </div>
           <div class="btn-row" style="margin-top:0;"><button type="button" class="btn ghost sm" id="guideAgain">はじめのガイドをもう一度表示</button></div>
-          <p class="hint-line">Good 3 More 試用版 0.7</p>
+          <p class="hint-line">ToDream 試用版 0.8</p>
         </div>
 
         <div class="card danger-zone">
@@ -998,7 +998,7 @@
 
 <script>
 /* =========================================================
-   Good 3 More — 試用版 0.7 (single file / local storage)
+   ToDream — 試用版 0.8 (single file / local storage)
    ・データ保存キーは v1 から変更なし(既存の記録をそのまま読み込みます)
    ・移行は「項目を足すだけ」の非破壊方式
    ========================================================= */
@@ -2546,7 +2546,7 @@ function exportJSON(){
   flushSave();
   const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='good3more-backup-'+todayStr()+'.json';document.body.appendChild(a);a.click();a.remove();
+  a.download='todream-backup-'+todayStr()+'.json';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('ファイルに書き出しました');
 }
 function importJSON(ev){
@@ -2558,7 +2558,7 @@ function importJSON(ev){
     try{raw=JSON.parse(r.result);}catch(e){raw=null;}
     if(raw&&typeof raw==='object'&&raw.kind==='good3more-import'){await importPartial(raw);return;}   // 追加の取り込み(置き換えない)
     try{const j=raw;if(!j||typeof j!=='object'||!j.entries)throw new Error('format');parsed=migrate(j);}
-    catch(e){toast('読み込めませんでした。Good 3 Moreで書き出したファイルを選んでください');return;}
+    catch(e){toast('読み込めませんでした。このアプリで書き出したファイルを選んでください');return;}
     const n=Object.keys(parsed.entries).length;
     const ok=await confirmDialog({title:'このファイルの内容に置き換えますか?',body:`ファイルには記録${n}日分が入っています。\n現在の状態は先に自動で控えるので、あとから元に戻せます。`,ok:'置き換える'});
     if(!ok)return;

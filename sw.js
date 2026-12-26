@@ -1,4 +1,4 @@
-/* Good 3 More — service worker
+/* ToDream — service worker
    目的: 通信できないときでもアプリを起動できるようにする。
    方針: いつも最新を取りに行き(ネットワーク優先)、取れないときだけ端末の控えを使う。
          記録データやSupabaseとの通信には一切さわらない。 */
