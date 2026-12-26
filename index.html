@@ -76,6 +76,8 @@
   .sv-cloud.error{color:var(--red);}
   @keyframes pulse{50%{opacity:.35;}}
   .only-mobile{display:none;}
+  .coach-btn{flex-direction:column;gap:0;line-height:1.1;}
+  .coach-btn span{font-size:9.5px;font-weight:700;}
   .datebanner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--amber-soft);border-top:1px solid var(--amber-line);color:#7c3a03;padding:8px 26px;font-size:13.5px;font-weight:600;}
   .datebanner .ic{color:var(--amber);}
   .datebanner .sub{font-weight:400;}
@@ -188,6 +190,13 @@
   .habit-wrap:last-child{margin-bottom:0;}
   .habit-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;}
   .habit-item.paused{background:#f7f8fb;}
+  .habit-wrap.compact{margin-bottom:5px;}
+  .habit-item.compact{padding:4px 6px;gap:10px;min-height:50px;}
+  .habit-item.compact .habit-check{width:40px;height:40px;border-radius:10px;}
+  .habit-item.compact .hmeta{display:none;}
+  .habit-item.compact .hname{font-size:14.5px;}
+  .home-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-bottom:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--primary-dark);font-weight:700;font-size:14px;}
+  .home-more[aria-expanded="true"] .ic{transform:rotate(180deg);}
   .habit-item.paused .hname{color:var(--sub);}
   .habit-item.is-done{background:#f4fbf8;border-color:#bfe8d6;}
   .habit-check{width:44px;height:44px;border-radius:12px;border:2px solid #c3cbd9;background:#fff;display:flex;align-items:center;justify-content:center;color:transparent;flex-shrink:0;transition:all .15s;}
@@ -589,7 +598,7 @@
       <div class="sep" role="presentation"></div>
       <button type="button" data-screen="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>設定・データ</button>
     </nav>
-    <div class="side-foot">試用版 0.9.2<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
+    <div class="side-foot">試用版 0.9.3<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
   </aside>
 
   <main>
@@ -605,6 +614,7 @@
         <div class="savebox" id="saveBox" role="status" aria-live="polite" title="保存先:この端末のブラウザ内">
           <span class="sv-dot"></span><span id="saveState">読み込み中…</span><span class="sv-where only-desktop" id="svWhere">・この端末に保存</span><span class="sv-cloud only-mobile" id="svCloud" hidden><svg class="ic sm" aria-hidden="true"><use href="#i-cloud"/></svg></span>
         </div>
+        <button type="button" class="icon-btn only-mobile coach-btn" id="coachBtn" data-goto="coach" aria-label="AIコーチ"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>コーチ</span></button>
         <button type="button" class="icon-btn only-mobile" id="settingsBtn" aria-label="設定・データ"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
       </div>
       <div class="datebanner" id="dateBanner" hidden>
@@ -663,6 +673,8 @@
           <div id="homeGoalPanel"></div>
         </div>
 
+        <button type="button" class="home-more" id="homeMoreBtn" aria-expanded="false" aria-controls="homeExtra">積み重ね・最近のGoodを見る<svg class="ic sm" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <div id="homeExtra" hidden>
         <div class="stats" aria-label="これまでの積み重ね">
           <div class="stat"><div class="n"><span id="statDays">0</span><small>日</small></div><div class="l">今月書いた日</div></div>
           <div class="stat"><div class="n"><span id="statGood">0</span><small>個</small></div><div class="l">Goodの累計</div></div>
@@ -685,6 +697,7 @@
             <div class="btn-row"><button type="button" class="btn sub sm" data-goto="coach"><svg class="ic sm" aria-hidden="true"><use href="#i-spark"/></svg>AIコーチのレポート</button></div>
           </div>
         </div>
+        </div>
       </section>
 
       <!-- ================= WRITE ================= -->
@@ -705,11 +718,6 @@
           </div>
 
           <div class="card">
-            <h3><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>目標とのつながり<span class="hint" style="margin-left:auto;">タップで選ぶ(任意)</span></h3>
-            <div id="goalLinkBody"></div>
-          </div>
-
-          <div class="card">
             <div class="field">
               <label class="lb" for="f-top-goal"><span class="dw">今日</span>の最重要目標 <span class="hint">一番達成したいことを1つ</span></label>
               <textarea rows="1" class="grow line" id="f-top-goal" data-bind="morning.top_goal" maxlength="80" placeholder="例:重要な提案書を1本仕上げる" enterkeyhint="next"></textarea>
@@ -722,6 +730,11 @@
               <label class="lb" for="f-strategy">工夫・気をつけること <span class="hint">任意</span></label>
               <textarea rows="1" class="grow line" id="f-strategy" data-bind="morning.strategy" maxlength="80" placeholder="例:午前中は通知を切る" enterkeyhint="done"></textarea>
             </div>
+          </div>
+
+          <div class="card">
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>目標とのつながり<span class="hint" style="margin-left:auto;">タップで選ぶ(任意)</span></h3>
+            <div id="goalLinkBody"></div>
           </div>
 
           <div class="autosave-note"><svg class="ic sm" aria-hidden="true"><use href="#i-shield"/></svg>入力すると自動で保存されます</div>
@@ -979,7 +992,7 @@
             <input type="month" id="birthYm" placeholder="1985-04" style="max-width:220px;">
           </div>
           <div class="btn-row" style="margin-top:0;"><button type="button" class="btn ghost sm" id="guideAgain">はじめのガイドをもう一度表示</button></div>
-          <p class="hint-line">ToDream 試用版 0.9.2</p>
+          <p class="hint-line">ToDream 試用版 0.9.3</p>
         </div>
 
         <div class="card danger-zone">
@@ -1008,7 +1021,7 @@
 
 <script>
 /* =========================================================
-   ToDream — 試用版 0.9.2 (single file / local storage)
+   ToDream — 試用版 0.9.3 (single file / local storage)
    ・データ保存キーは v1 から変更なし(既存の記録をそのまま読み込みます)
    ・移行は「項目を足すだけ」の非破壊方式
    ========================================================= */
@@ -1477,7 +1490,7 @@ function renderHome(){
   renderOnboard();
 
   const todays=habitsFor(selectedDate);
-  fillHabitList($('homeHabits'),todays,{check:true,memo:true},`${dw}の習慣はありません。「習慣」から追加できます。`);
+  fillHabitList($('homeHabits'),todays,{check:true,memo:true,compact:true},`${dw}の習慣はありません。「習慣」から追加できます。`);
   $('homeHabitCount').textContent=todays.length?`${todays.filter(h=>habitDone(h.id,selectedDate)).length} / ${todays.length}`:'';
 
   $('homeGoalPanel').innerHTML=goalPanelHTML('view');
@@ -1551,7 +1564,7 @@ function renderWrite(){
 }
 function renderWriteHabits(){
   const todays=habitsFor(selectedDate);
-  fillHabitList($('nightHabits'),todays,{check:true,memo:true},`${dayWord(selectedDate)}の習慣はありません。`);
+  fillHabitList($('nightHabits'),todays,{check:true,memo:true,compact:true},`${dayWord(selectedDate)}の習慣はありません。`);
   $('nightHabitCount').textContent=todays.length?`${todays.filter(h=>habitDone(h.id,selectedDate)).length} / ${todays.length}`:'';
 }
 
@@ -1604,7 +1617,8 @@ function habitRow(h,o){
   const memo=(e&&e.habit_memos&&e.habit_memos[h.id])||'';
   const paused=h.active===false;
   const wrap=document.createElement('div');wrap.className='habit-wrap';
-  const row=document.createElement('div');row.className='habit-item'+(paused?' paused':'')+(o.check&&done?' is-done':'');
+  const row=document.createElement('div');row.className='habit-item'+(paused?' paused':'')+(o.check&&done?' is-done':'')+(o.compact?' compact':'');
+  if(o.compact)wrap.classList.add('compact');
   if(o.check){
     const chk=document.createElement('button');chk.type='button';chk.className='habit-check';
     chk.setAttribute('aria-pressed',String(done));
@@ -3087,6 +3101,7 @@ function switchScreen(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='s-'+name));
   document.querySelectorAll('#sideNav button, #bottomNav button').forEach(b=>{const on=b.dataset.screen===name;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   $('settingsBtn').classList.toggle('tint',name==='settings');
+  $('coachBtn').classList.toggle('tint',name==='coach');
   window.scrollTo(0,0);
 }
 function setDate(ds){
@@ -3184,6 +3199,10 @@ function init(){
     else openWrite(b.dataset.ob);
   });
   $('onboardDismiss').onclick=()=>{db.settings.onboarding_dismissed=true;touchSettings();saveNow(true);renderOnboard();toast('ガイドは「設定」からもう一度表示できます');};
+
+  const showHomeExtra=open=>{$('homeExtra').hidden=!open;$('homeMoreBtn').setAttribute('aria-expanded',String(open));};
+  $('homeMoreBtn').onclick=()=>showHomeExtra($('homeExtra').hidden);
+  showHomeExtra(window.innerWidth>820);   // PCは広いので最初から開く
 
   // habits
   $('habitAddToggle').onclick=()=>showHabitAdd(true);
