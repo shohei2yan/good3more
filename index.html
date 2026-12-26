@@ -366,6 +366,18 @@
   .coach-list .btn{margin-top:6px;}
   .coach-focus{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;color:#7c3a03;line-height:1.6;word-break:break-word;}
   .coach-focus small{display:block;font-size:12px;font-weight:700;color:var(--amber);margin-bottom:2px;}
+  .coach-follow{font-size:14.5px;line-height:1.75;word-break:break-word;}
+  .coach-point h3{align-items:flex-start;line-height:1.5;}
+  .coach-point p{font-size:14.5px;line-height:1.75;word-break:break-word;margin-bottom:8px;}
+  .cp-no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--violet);color:#fff;font-size:13px;flex-shrink:0;}
+  .coach-point .cp-ev{background:#f5f6fa;border-radius:10px;padding:8px 12px;font-size:13px;color:var(--sub);}
+  .coach-point .cp-act{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:8px 12px;color:#7c3a03;}
+  .cp-ev b,.cp-act b{display:block;font-size:11.5px;}
+  .chat-msg{border-radius:14px;padding:10px 14px;margin-bottom:10px;font-size:14.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .chat-msg.me{background:var(--primary-soft);margin-left:32px;}
+  .chat-msg.coach{background:var(--violet-soft);border:1px solid var(--violet-line);margin-right:16px;}
+  .chat-msg.wait{color:var(--sub);}
+  .chat-msg .btn{display:flex;margin-top:8px;white-space:normal;}
   .coach-raw{white-space:pre-wrap;font-size:14.5px;line-height:1.8;word-break:break-word;}
   .mtile.act.sel{border-color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary);}
   .mtile.act.done{background:#f4fbf8;border-color:#bfe8d6;}
@@ -614,7 +626,7 @@
       <div class="sep" role="presentation"></div>
       <button type="button" data-screen="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>設定・データ</button>
     </nav>
-    <div class="side-foot">試用版 0.10<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
+    <div class="side-foot">試用版 0.11<br><span id="sideWhere">データはこの端末のブラウザ内に保存されます</span></div>
   </aside>
 
   <main>
@@ -950,10 +962,24 @@
             <button type="button" class="btn" id="coachMake"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span id="coachMakeLb">レポートを作る</span></button>
           </div>
           <p class="info-line" id="coachStatus" role="status" aria-live="polite" style="margin-top:10px;"></p>
-          <p class="hint-line">AIに送る内容:生涯の夢とステップ、年間目標、直近14日の記録、週・月の目標、習慣。作成には1分ほどかかります。作れるのは7日間に3回までです。</p>
+          <p class="hint-line">AIに送る内容:生涯の夢とステップ、年間目標、直近6週の記録と8週分の集計、週・月の目標、習慣、前回の提案。作成には1分ほどかかります。作れるのは7日間に3回までです。</p>
         </div>
 
         <div id="coachReport"></div>
+
+        <div class="card" id="coachChat" hidden>
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>コーチと話す</h3>
+          <div id="coachChatLog" aria-live="polite"></div>
+          <div class="chips" id="coachQuick" style="margin-bottom:10px;">
+            <button type="button" class="chip" data-quick="もう少し具体的に、いつ何をすればいいか教えてください">もっと具体的に</button>
+            <button type="button" class="chip" data-quick="それは今の自分には難しいです。もっと小さい案をください">もっと小さい案</button>
+            <button type="button" class="chip" data-quick="自分が見落としていそうなことを、ひとつだけ指摘してください">見落としは?</button>
+          </div>
+          <textarea class="grow" id="coachInput" maxlength="500" placeholder="相談や、上の問いへの返事を書く" aria-label="コーチへの相談" style="min-height:64px;"></textarea>
+          <div class="btn-row end"><button type="button" class="btn" id="coachSend">送る</button></div>
+          <p class="info-line" id="coachChatStatus" role="status"></p>
+          <p class="hint-line">会話も記録と一緒にAIへ送ります。1通あたりの目安は数円〜十数円です。</p>
+        </div>
 
         <div class="card" id="coachHistory" hidden>
           <h3><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>これまでのレポート</h3>
@@ -973,7 +999,7 @@
             <button type="button" class="chip" data-mode="concrete" aria-pressed="false">具体的に整える</button>
             <button type="button" class="chip" data-mode="sharp" aria-pressed="false">鋭く問いかける</button>
           </div>
-          <p class="hint-line">現在のコーチは、記録の内容に応じた簡易メッセージです。記録全体を分析するAIコーチは今後追加予定です。</p>
+          <p class="hint-line">AIコーチのレポートと会話の話し方、ホームのひとことに反映されます。</p>
         </div>
 
         <div class="card">
@@ -1012,7 +1038,7 @@
             <input type="month" id="birthYm" placeholder="1985-04" style="max-width:220px;">
           </div>
           <div class="btn-row" style="margin-top:0;"><button type="button" class="btn ghost sm" id="guideAgain">はじめのガイドをもう一度表示</button></div>
-          <p class="hint-line">ToDream 試用版 0.10</p>
+          <p class="hint-line">ToDream 試用版 0.11</p>
         </div>
 
         <div class="card danger-zone">
@@ -1041,7 +1067,7 @@
 
 <script>
 /* =========================================================
-   ToDream — 試用版 0.10 (single file / local storage)
+   ToDream — 試用版 0.11 (single file / local storage)
    ・データ保存キーは v1 から変更なし(既存の記録をそのまま読み込みます)
    ・移行は「項目を足すだけ」の非破壊方式
    ========================================================= */
@@ -2939,6 +2965,53 @@ function renderCloud(){
    ボタンを押したときだけ、Supabase内の関数を通じてAIに依頼する。
    AIのキーはアプリには無い。送る内容は下の buildCoachPayload がすべて。
    ========================================================= */
+/* AIコーチに渡す「記録から数えた事実」。当たり前でない気づきの材料にする(直近8週) */
+function coachStats(){
+  const t=todayStr(),days=[];
+  for(let i=55;i>=0;i--){const d=addDays(t,-i);if(db.entries[d])days.push({d,e:getEntry(d,false)});}
+  const rated=days.filter(x=>hasText(x.e.night.goal_result)&&hasText(x.e.morning.top_goal));
+  const rate=list=>({achieved:list.filter(x=>x.e.night.goal_result==='達成').length,n:list.length});
+  const split=fn=>({yes:rate(rated.filter(fn)),no:rate(rated.filter(x=>!fn(x)))});
+  const anyHabit=x=>Object.values(x.e.habit_logs).includes('done');
+  const byWeekday={};
+  WD_JP.forEach((w,i)=>{
+    const list=rated.filter(x=>parseDate(x.d).getDay()===i);
+    const rec=days.filter(x=>parseDate(x.d).getDay()===i&&(morningDone(x.e)||nightDone(x.e))).length;
+    if(rec||list.length)byWeekday[w]=Object.assign({days_recorded:rec},rate(list));
+  });
+  const next=days.filter(x=>x.d<t&&hasText(x.e.night.tomorrow_action));
+  return{
+    period:'直近56日',
+    days_recorded:days.filter(x=>morningDone(x.e)||nightDone(x.e)).length,
+    goal_results:{n:rated.length,achieved:rate(rated).achieved},
+    by_weekday:byWeekday,
+    achieved_when_linked_to_week_or_month_goal:split(x=>!!linkOf(x.e)),
+    achieved_when_first_step_written:split(x=>hasText(x.e.morning.first_step)),
+    achieved_when_care_note_written:split(x=>hasText(x.e.morning.strategy)),
+    achieved_on_days_with_any_habit_done:split(anyHabit),
+    tomorrow_action_followed_by_morning_goal:{wrote_tomorrow_action:next.length,next_morning_goal_written:next.filter(x=>{const n=db.entries[addDays(x.d,1)];return !!(n&&n.morning&&hasText(n.morning.top_goal));}).length}
+  };
+}
+/* 前回のレポートの提案が、その後どうなったか */
+function coachPrevious(){
+  const r=coachReportsSorted()[0];if(!r)return null;
+  const rep=r.report||{},made=new Date(r.created_at);if(isNaN(made))return null;
+  const from=mondayOf(fmtDate(made));
+  const list=Array.isArray(rep.points)?rep.points.map(p=>p&&(p.goal_text||p.action)):(Array.isArray(rep.next_week)?rep.next_week:[]);
+  const suggestions=list.filter(x=>typeof x==='string'&&x.trim()).slice(0,3).map(text=>{
+    const tx=text.trim().slice(0,60);let outcome='週の目標には入れていない';
+    Object.keys(db.goals.weekly).filter(k=>k>=from).sort().forEach(k=>{
+      goalItemsOf('weekly',k).forEach((it,i)=>{
+        if(it.text.trim()!==tx)return;
+        const g=GSTATUS.find(x=>x.k===it.status),p=goalProgress('weekly',k,i);
+        outcome=`週の目標に入れた(${k}の週)・評価:${g?g.l:'まだ'}・取り組んだ日:${p.worked}`;
+      });
+    });
+    return{text,outcome};
+  });
+  const replies=(Array.isArray(r.chat)?r.chat:[]).filter(m=>m&&m.role==='user').slice(-4).map(m=>String(m.text).slice(0,300));
+  return{date:fmtDate(made),headline:rep.headline||'',suggestions,question:rep.question||'',my_replies:replies};
+}
 function buildCoachPayload(){
   const t=todayStr(),wk=mondayOf(t),mk=monthKey(t),y=parseDate(t).getFullYear();
   const cut=(s,n)=>{s=String(s||'').trim();return s.length>n?s.slice(0,n)+'…':s;};
@@ -2957,7 +3030,7 @@ function buildCoachPayload(){
   const weekly_goals=[0,1,2,3].map(n=>addDays(wk,-7*n)).map(k=>clean({week_start:k,goals:goalList('weekly',k),review:cut(normalizeGoal(db.goals.weekly[k]).review,300)})).filter(w=>w.goals||w.review);
   const monthly_goals=[mk,addMonths(mk,-1)].map(k=>clean({month:k,goals:goalList('monthly',k),review:cut(normalizeGoal(db.goals.monthly[k]).review,300)})).filter(m=>m.goals||m.review);
   const daily_records=[];
-  for(let i=13;i>=0;i--){
+  for(let i=41;i>=0;i--){
     const d=addDays(t,-i);if(!db.entries[d])continue;
     const en=getEntry(d,false);
     const done=Object.keys(en.habit_logs).filter(id=>en.habit_logs[id]==='done').map(id=>{const h=db.habits.find(x=>x.id===id);return h?h.name+(hasText(en.habit_memos[id])?`(${en.habit_memos[id]})`:''):null;}).filter(Boolean);
@@ -2968,28 +3041,31 @@ function buildCoachPayload(){
     for(let i=13;i>=0;i--){const d=addDays(t,-i),isDone=habitDone(h.id,d),on=habitCounts(h,d);if(on||isDone){sched++;if(isDone)done++;}}
     return{name:h.name,frequency:scheduleLabel(h),last_14_days:`${done}/${sched}`,total:habitTotal(h.id)};
   });
-  return clean({today:t,weekday:WD_JP[parseDate(t).getDay()],age:ageAt(t),life:Object.keys(life).length?life:null,year_goals,monthly_goals,weekly_goals,daily_records,habits});
+  return clean({today:t,weekday:WD_JP[parseDate(t).getDay()],age:ageAt(t),life:Object.keys(life).length?life:null,year_goals,monthly_goals,weekly_goals,daily_records,habits,stats:coachStats(),previous_coaching:coachPrevious()});
 }
 function modelLabel(id){   // 例: claude-opus-5-5 → AI: Claude Opus 5.5
   const m=/^claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?:-\d{6,})?$/.exec(String(id||''));
   return m?`AI: Claude ${m[1].charAt(0).toUpperCase()+m[1].slice(1)} ${m[2]}${m[3]?'.'+m[3]:''}`:(id?`AI: ${id}`:'');
 }
 function coachReportsSorted(){return Object.values(db.coach_reports).sort((p,q)=>p.created_at<q.created_at?1:-1);}
-function coachCostText(r){   // 使用量と、費用の目安(Opus 5.5 の単価: 入力$4・出力$20/100万トークン、1ドル150円で計算)
-  const u=r.usage||{},i=Number(u.input_tokens)||0,o=Number(u.output_tokens)||0;
-  if(!i&&!o)return '';
-  const yen=/^claude-opus-5-5/.test(r.model||'')?`・目安 約${Math.max(1,Math.round((i*4+o*20)/1e6*150))}円`:'';
-  return `使用量 入力${i.toLocaleString()}・出力${o.toLocaleString()}トークン${yen}`;
+function coachCostYen(model,u){   // Opus 5.5 の単価($/100万トークン): 入力4・一時保存への書込5・読出0.2・出力20。1ドル150円
+  if(!/^claude-opus-5-5/.test(model||''))return 0;
+  const n=k=>Number(u&&u[k])||0;
+  return (n('input_tokens')*4+n('cache_write_tokens')*5+n('cache_read_tokens')*0.2+n('output_tokens')*20)/1e6*150;
+}
+function coachCostText(r){
+  const yen=coachCostYen(r.model,r.usage);
+  return yen?`目安 約${Math.max(1,Math.round(yen))}円`:'';
 }
 async function coachGenerate(){
   if(coachBusy)return;
   if(!cloud.user||!cloud.client){toast('クラウド同期にログインすると使えます');return;}
   flushSave();
   const payload=buildCoachPayload();
-  if(!payload.daily_records){coachMsg='直近14日の記録がまだありません。朝か夜の記録が数日分たまってからお試しください。';renderCoach();return;}
+  if(!payload.daily_records){coachMsg='直近6週の記録がまだありません。朝か夜の記録が数日分たまってからお試しください。';renderCoach();return;}
   coachBusy=true;coachMsg='作成中です。1分ほどかかります。この画面のままお待ちください…';renderCoach();
   try{
-    const{data,error}=await cloud.client.functions.invoke('coach',{body:{payload,mode:db.settings.coach_mode}});
+    const{data,error}=await cloud.client.functions.invoke('coach',{body:{action:'report',payload,mode:db.settings.coach_mode}});
     if(error){
       let msg='レポートを作成できませんでした。時間をおいてお試しください。';
       try{const ctx=error.context;if(ctx&&typeof ctx.json==='function'){const j=await ctx.json();if(j&&j.message)msg=j.message+(j.error==='no_key'?'(Supabaseの設定に、AIのキーを登録すると使えるようになります)':'')+(j.detail?` 詳細: ${j.detail}`:'');}}catch(e){}
@@ -3015,6 +3091,11 @@ function coachReportHTML(r){
   const d=new Date(r.created_at),when=isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${hm(d)} 作成`;
   let html=`<div class="coach-head"><small>${esc(when)}・${esc(COACH_MODES[r.mode]||'コーチ')}</small><b>${esc(typeof rep.headline==='string'&&rep.headline.trim()?rep.headline:'今週のふりかえり')}</b></div>`;
   if(typeof rep.raw==='string'&&rep.raw.trim())html+=`<div class="card"><div class="coach-raw">${esc(rep.raw)}</div></div>`;
+  if(typeof rep.followup==='string'&&rep.followup.trim())html+=`<div class="card"><h3>${ic('arrow')}前回の提案のその後</h3><p class="coach-follow">${esc(rep.followup)}</p></div>`;
+  (Array.isArray(rep.points)?rep.points:[]).filter(p=>p&&typeof p==='object').slice(0,3).forEach((p,i)=>{
+    const tx=v=>typeof v==='string'?esc(v):'';
+    html+=`<div class="card coach-point"><h3><span class="cp-no">${i+1}</span>${tx(p.title)}</h3><p>${tx(p.insight)}</p>${hasText(p.evidence)?`<p class="cp-ev"><b>記録から</b>${tx(p.evidence)}</p>`:''}${hasText(p.action)?`<p class="cp-act"><b>来週の一手</b>${tx(p.action)}</p><button type="button" class="btn sub sm" data-coach-add="${i}">${ic('plus','sm')}週の目標に入れる</button>`:''}</div>`;
+  });
   html+=sec('heart','できていること',list(strs(rep.wins)));
   html+=sec('up','見えてきた傾向',list(strs(rep.patterns)));
   html+=sec('target','夢・目標とのつながり',list(strs(rep.dream_links)));
@@ -3028,6 +3109,64 @@ function coachReportHTML(r){
   html+=`<p class="hint-line" style="margin:-4px 0 16px;">${esc([modelLabel(r.model),cost,r.truncated?'途中で長さの上限に達しました':''].filter(Boolean).join('・'))}</p>`;
   return html;
 }
+/* ---------- コーチとの会話(表示中のレポートについて) ---------- */
+const COACH_CHAT_MAX=500;
+let chatBusy=false, chatPending=null, chatMsg='';
+const chatGoalOf=text=>{const m=String(text||'').match(/目標案[::]\s*(.+?)\s*$/m);return m?m[1].replace(/^[「『((]|[」』))]$/g,''):'';};
+function renderCoachChat(){
+  const r=coachSel&&db.coach_reports[coachSel];
+  $('coachChat').hidden=!(cloud.user&&r);
+  if(!r)return;
+  const msgs=(Array.isArray(r.chat)?r.chat:[]).slice();
+  if(chatPending&&chatPending.id===r.id)msgs.push({role:'user',text:chatPending.text},{role:'coach',text:'考えています…(30秒ほど)',wait:true});
+  $('coachChatLog').innerHTML=msgs.map((m,i)=>{
+    const goal=m.role==='coach'&&!m.wait?chatGoalOf(m.text):'';
+    return `<div class="chat-msg ${m.role==='coach'?'coach':'me'}${m.wait?' wait':''}">${esc(m.text)}${goal?`<button type="button" class="btn sub sm" data-chat-goal="${i}">${ic('plus','sm')}週の目標に入れる</button>`:''}</div>`;
+  }).join('');
+  $('coachSend').disabled=chatBusy;
+  document.querySelectorAll('#coachQuick button').forEach(b=>{b.disabled=chatBusy;});
+  $('coachChatStatus').textContent=chatMsg;
+}
+async function coachSend(quick){
+  if(chatBusy)return;
+  const r=coachSel&&db.coach_reports[coachSel];if(!r)return;
+  if(!cloud.user||!cloud.client){toast('クラウド同期にログインすると使えます');return;}
+  const input=$('coachInput'),text=String(quick||input.value).trim().slice(0,COACH_CHAT_MAX);
+  if(!text){input.focus();return;}
+  flushSave();
+  const id=r.id,history=(Array.isArray(r.chat)?r.chat:[]).slice(-10).map(m=>({role:m.role,text:m.text}));
+  chatBusy=true;chatMsg='';chatPending={id,text};
+  if(!quick){input.value='';growAll();}
+  renderCoachChat();
+  const giveBack=msg=>{chatMsg=msg;if(!quick&&!input.value){input.value=text;}};
+  try{
+    const{data,error}=await cloud.client.functions.invoke('coach',{body:{action:'chat',payload:buildCoachPayload(),mode:db.settings.coach_mode,report:r.report,history,message:text}});
+    if(error){
+      let msg='返事を受け取れませんでした。時間をおいてお試しください。';
+      try{const ctx=error.context;if(ctx&&typeof ctx.json==='function'){const j=await ctx.json();if(j&&j.message)msg=j.message+(j.detail?` 詳細: ${j.detail}`:'');}}catch(e){}
+      giveBack(msg);return;
+    }
+    const cur=db.coach_reports[id];
+    if(!data||typeof data.reply!=='string'||!cur){giveBack('返事を受け取れませんでした。もう一度お試しください。');return;}
+    const now=new Date().toISOString();
+    cur.chat=(Array.isArray(cur.chat)?cur.chat:[]).concat({role:'user',text,at:now},{role:'coach',text:data.reply,at:now});
+    cur.updated_at=now;
+    const yen=coachCostYen(data.model,data.usage);
+    chatMsg=`あと${Number(data.remaining)||0}通(7日間に20通まで)${yen?`・今の返事は約${Math.max(1,Math.round(yen))}円`:''}`;
+    saveNow(true);
+  }catch(e){
+    giveBack('通信できませんでした。接続を確認して、もう一度お試しください。');
+  }finally{
+    chatBusy=false;chatPending=null;renderCoachChat();growAll();
+  }
+}
+function coachChatGoal(i){
+  const r=coachSel&&db.coach_reports[coachSel],m=r&&Array.isArray(r.chat)?r.chat[i]:null;if(!m)return;
+  const goal=chatGoalOf(m.text);if(!goal)return;
+  const res=pushWeeklyGoal(goal,'');
+  if(res.ok)saveNow(true);
+  toast(res.msg);
+}
 function renderCoach(){
   const signedIn=!!cloud.user;
   $('coachGate').hidden=signedIn;$('coachCtl').hidden=!signedIn;
@@ -3036,13 +3175,16 @@ function renderCoach(){
   const all=coachReportsSorted();
   if(!coachSel||!db.coach_reports[coachSel])coachSel=all.length?all[0].id:null;
   $('coachReport').innerHTML=coachSel?coachReportHTML(db.coach_reports[coachSel]):`<div class="card"><div class="empty-state">${ic('spark')}<br>まだレポートはありません。<br>記録が数日分たまったら、「レポートを作る」を押してみましょう。</div></div>`;
+  renderCoachChat();
   $('coachHistory').hidden=all.length<2;
   $('coachHistList').innerHTML=all.map(r=>{const d=new Date(r.created_at);return `<button type="button" class="chip" data-coach-id="${esc(r.id)}" aria-pressed="${r.id===coachSel}">${d.getMonth()+1}/${d.getDate()} ${hm(d)}</button>`;}).join('');
 }
 // レポートの「来週試すこと」を、週の目標に1タップで入れる(金〜日は来週、月〜木は今週へ)
 function coachAddToWeek(i){
   const r=coachSel&&db.coach_reports[coachSel];if(!r)return;
-  const item=(Array.isArray(r.report.next_week)?r.report.next_week:[])[i];if(typeof item!=='string'||!item.trim())return;
+  const pt=Array.isArray(r.report.points)?r.report.points[i]:null;
+  const item=pt?(pt.goal_text||pt.action):(Array.isArray(r.report.next_week)?r.report.next_week:[])[i];
+  if(typeof item!=='string'||!item.trim())return;
   const res=pushWeeklyGoal(item,'');
   if(res.ok)saveNow(true);
   toast(res.msg);
@@ -3180,7 +3322,7 @@ function openWeeklyReview(target){
 }
 
 /* ---------- 新しい版のお知らせ(ホーム画面のアプリは開き直すまで古いままになるため) ---------- */
-const APP_VERSION='0.10';
+const APP_VERSION='0.11';
 let updateCheckedAt=0;
 async function checkUpdate(){
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
@@ -3425,6 +3567,9 @@ function init(){
 
   // settings
   $('coachMake').addEventListener('click',coachGenerate);
+  $('coachSend').addEventListener('click',()=>coachSend());
+  $('coachQuick').addEventListener('click',ev=>{const b=ev.target.closest('[data-quick]');if(b)coachSend(b.dataset.quick);});
+  $('coachChatLog').addEventListener('click',ev=>{const b=ev.target.closest('[data-chat-goal]');if(b)coachChatGoal(Number(b.dataset.chatGoal));});
   $('coachReport').addEventListener('click',ev=>{const b=ev.target.closest('[data-coach-add]');if(b)coachAddToWeek(Number(b.dataset.coachAdd));});
   $('coachHistList').addEventListener('click',ev=>{const c=ev.target.closest('[data-coach-id]');if(!c)return;coachSel=c.dataset.coachId;coachMsg='';renderCoach();window.scrollTo(0,0);});
   $('coachModeChips').addEventListener('click',ev=>{const c=ev.target.closest('.chip');if(!c)return;db.settings.coach_mode=c.dataset.mode;touchSettings();saveNow(true);renderSettings();renderHome();toast('コーチの話し方を変更しました');});
